@@ -40,8 +40,6 @@ Formulário (site)  →  validação  →  pré-processamento  →  modelo MLP  
 3. O pré-processamento aplica a mesma codificação e padronização usadas no treinamento.
 4. O modelo treinado devolve a classe (0 ou 1) e a probabilidade.
 
-> **Estado atual:** o site (front-end) e o modelo funcionam, mas **ainda não estão conectados**: a tela de
-> resultado mostra "Integração pendente". Veja [Defeitos conhecidos](#defeitos-conhecidos) (D2).
 
 ## Dados
 
@@ -131,7 +129,7 @@ npm install
 npm run dev
 ```
 
-Abra **http://localhost:8443**. A porta padrão está em `vite.config.ts`; se estiver ocupada, o servidor não inicia.
+Abra **http://localhost:8443**.
 
 ### Testes unitários e de integração (pytest)
 
@@ -178,7 +176,6 @@ observadas no dataset de treinamento. Fora delas o modelo estaria extrapolando.
 | `Gender` | Male, Female |
 | `EverBenched` | Yes, No |
 
-Para mudar uma faixa no site, edite só `LIMITES` em `app/src/validacao.ts` e atualize o plano de teste.
 
 ## Estratégia de testes
 
@@ -208,8 +205,6 @@ O plano completo está em [`docs/`](docs/) (Plano de Teste, v1.2).
 | D2 | O site não gera classificação nem probabilidade ("Integração pendente") | **Aberto**. Depende de conectar o site ao modelo (back-end). Coberto por CT-39 |
 | D3 | O site aceitava idade 18–80, ano 1900–hoje, experiência 0–60 e idade decimal; a validação nativa do navegador escondia a mensagem do Talently | Corrigido (cobertos por CT-36 e CT-37) |
 
-Um teste que falha é um defeito encontrado, e não algo a esconder: por isso o CT-39 é **pulado por padrão, mas
-não apagado**.
 
 ## Limitações
 
